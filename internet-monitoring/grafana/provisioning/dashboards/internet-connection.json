@@ -79,7 +79,7 @@
           "format": "time_series",
           "interval": "",
           "intervalFactor": 1,
-          "legendFormat": "",
+          "legendFormat": "{{job}}",
           "refId": "A"
         }
       ],
@@ -143,7 +143,7 @@
           "format": "time_series",
           "interval": "",
           "intervalFactor": 1,
-          "legendFormat": "",
+          "legendFormat": "{{job}}",
           "refId": "A"
         }
       ],
@@ -209,7 +209,7 @@
           "instant": false,
           "interval": "",
           "intervalFactor": 1,
-          "legendFormat": "",
+          "legendFormat": "{{job}}",
           "refId": "A"
         }
       ],
@@ -303,7 +303,7 @@
           "format": "time_series",
           "interval": "",
           "intervalFactor": 1,
-          "legendFormat": "Download",
+          "legendFormat": "Download ({{job}})",
           "refId": "A"
         },
         {
@@ -311,7 +311,7 @@
           "expr": "speedtest_upload_bits_per_second{}",
           "hide": false,
           "interval": "",
-          "legendFormat": "Upload",
+          "legendFormat": "Upload ({{job}})",
           "refId": "B"
         }
       ],
@@ -588,7 +588,7 @@
           "expr": "speedtest_jitter_latency_milliseconds{}\n",
           "format": "time_series",
           "intervalFactor": 1,
-          "legendFormat": "{{instance}}",
+          "legendFormat": "{{job}}",
           "range": true,
           "refId": "A"
         }

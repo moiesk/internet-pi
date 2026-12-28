@@ -28,6 +28,9 @@ services:
   prometheus:
     image: prom/prometheus:latest
     restart: always
+    # Prometheus derives its scrape timing from the hostname. Keep it fixed so
+    # the two speedtests don't drift onto the same moment when recreated.
+    hostname: prometheus
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - ./prometheus/:/etc/prometheus/
@@ -106,6 +109,24 @@ services:
     networks:
       - back-tier
 
+{% if monitoring_speedtest_go_enable %}
+  # Second speedtest, run alongside the one above to compare results.
+  speedtest-go:
+    image: heathcliff26/speedtest-exporter:latest
+    restart: always
+    hostname: speedtest-go
+    healthcheck:
+      # Don't use /metrics here, it runs an actual speedtest.
+      test: "wget --no-verbose --tries=1 --spider http://127.0.0.1:8080/"
+      timeout: 10s
+    expose:
+      - 8080
+    tmpfs:
+      - /cache
+    networks:
+      - back-tier
+
+{% endif %}
   nodeexp:
     image: prom/node-exporter:latest
     restart: always
