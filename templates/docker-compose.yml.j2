@@ -121,6 +121,9 @@ services:
       timeout: 10s
     expose:
       - 8080
+    volumes:
+      - ./speedtest-go/config.yaml:/etc/speedtest-exporter/config.yaml:ro
+      - ./speedtest-go/speedtest:/speedtest:ro
     tmpfs:
       - /cache
     networks:
