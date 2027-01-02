@@ -1,0 +1,4 @@
+---
+# Use Ookla's official CLI. The built-in Go client reads low on fast uploads:
+# https://github.com/showwin/speedtest-go/issues/286
+speedtestCLI: "/speedtest"

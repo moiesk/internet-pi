@@ -24,6 +24,19 @@ scrape_configs:
     static_configs:
       - targets: ['speedtest:9798']
 
+{% if monitoring_speedtest_go_enable %}
+  - job_name: 'speedtest-go'
+    metrics_path: /metrics
+    scrape_interval: {{ monitoring_speedtest_interval }}
+    scrape_timeout: 60s  # running speedtest needs time to complete
+    static_configs:
+      - targets: ['speedtest-go:8080']
+    metric_relabel_configs:
+      # Don't store the public IP, or start a new series each time it changes.
+      - regex: 'ip|isp|exported_instance'
+        action: labeldrop
+{% endif %}
+
 {% if shelly_plug_enable %}
   - job_name: 'shelly-plug'
     metrics_path: /metrics

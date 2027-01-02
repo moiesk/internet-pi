@@ -20,3 +20,13 @@ groups:
     annotations:
       summary: "Instance {{ $labels.instance }} under high load"
       description: "{{ $labels.instance }} of job {{ $labels.job }} is under high load."
+
+# speedtest-go reports Mbit/s. Convert to the names used by the dashboard.
+- name: speedtest-go
+  rules:
+
+  - record: speedtest_download_bits_per_second
+    expr: speedtest_download_megabits_per_second{job="speedtest-go"} * 1e6
+
+  - record: speedtest_upload_bits_per_second
+    expr: speedtest_upload_megabits_per_second{job="speedtest-go"} * 1e6

@@ -32,6 +32,42 @@
   notify: Restart internet-monitoring
   become: false
 
+- name: Install the Ookla Speedtest CLI for the speedtest-go container.
+  when: monitoring_speedtest_go_enable
+  become: false
+  vars:
+    speedtest_cli_version: 1.2.0
+    speedtest_cli_url: https://install.speedtest.net/app/cli/ookla-speedtest
+    speedtest_cli_dir: "{{ config_dir }}/internet-monitoring/speedtest-go"
+    speedtest_cli_builds:
+      aarch64:
+        name: aarch64
+        sha256: 3953d231da3783e2bf8904b6dd72767c5c6e533e163d3742fd0437affa431bd3
+      armv7l:
+        name: armhf
+        sha256: e45fcdebbd8a185553535533dd032d6b10bc8c64eee4139b1147b9c09835d08d
+      x86_64:
+        name: x86_64
+        sha256: 5690596c54ff9bed63fa3732f818a05dbc2db19ad36ed68f21ca5f64d5cfeeb7
+    speedtest_cli_build: "{{ speedtest_cli_builds[ansible_facts['architecture']] }}"
+  block:
+    - name: Download the Ookla Speedtest CLI.
+      ansible.builtin.get_url:
+        url: "{{ speedtest_cli_url }}-{{ speedtest_cli_version }}-linux-{{ speedtest_cli_build.name }}.tgz"
+        dest: "{{ speedtest_cli_dir }}/ookla-speedtest-{{ speedtest_cli_version }}.tgz"
+        checksum: "sha256:{{ speedtest_cli_build.sha256 }}"
+        mode: 0644
+
+    - name: Extract the Ookla Speedtest CLI.
+      ansible.builtin.unarchive:
+        src: "{{ speedtest_cli_dir }}/ookla-speedtest-{{ speedtest_cli_version }}.tgz"
+        dest: "{{ speedtest_cli_dir }}/"
+        remote_src: true
+        include:
+          - speedtest
+        mode: 0755
+      notify: Restart internet-monitoring
+
 - name: Ensure internet-monitoring environment is running.
   community.docker.docker_compose_v2:
     project_src: "{{ config_dir }}/internet-monitoring/"
